@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Fadillah Ilyas | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"/>
+<script src="https://kit.fontawesome.com/a2d9d6a64f.js" crossorigin="anonymous"></script>
+<style>
+/* ── RESET & BASE ─────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+:root{
+  --bg:#0d0f14;
+  --bg2:#12151c;
+  --card:#181d28;
+  --neon:#00f0ff;
+  --neon2:#bf00ff;
+  --pink:#ff2d78;
+  --text:#C9D6DF;
+  --muted:#52616B;
+  --white:#F0F5F9;
+  --border:rgba(0,240,255,.15);
+}
+body{font-family:'JetBrains Mono',monospace;background:var(--bg);color:var(--text);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+
+/* ── SCROLLBAR ────────────────────────────────── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--neon);border-radius:3px;}
+
+/* ── HAMBURGER ────────────────────────────────── */
+.hamburger{position:fixed;top:22px;right:22px;z-index:1100;cursor:pointer;display:flex;flex-direction:column;gap:6px;}
+.hamburger span{width:30px;height:2px;background:var(--neon);border-radius:2px;transition:.3s;}
+.hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+/* ── SIDEBAR ──────────────────────────────────── */
+.sidebar{position:fixed;top:0;right:-320px;width:300px;height:100%;background:var(--bg2);z-index:1000;padding:80px 40px 40px;transition:.4s cubic-bezier(.77,0,.18,1);border-left:1px solid var(--border);}
+.sidebar.open{right:0;box-shadow:-20px 0 60px rgba(0,240,255,.08);}
+.sidebar-logo{font-family:'Orbitron',sans-serif;font-size:1.6rem;color:var(--neon);margin-bottom:50px;letter-spacing:2px;}
+.sidebar nav{display:flex;flex-direction:column;gap:18px;}
+.sidebar nav a{color:var(--text);font-size:1rem;padding:10px 0;border-bottom:1px solid var(--border);transition:.3s;letter-spacing:1px;}
+.sidebar nav a:hover{color:var(--neon);padding-left:10px;}
+.sidebar-socials{margin-top:50px;display:flex;gap:18px;flex-wrap:wrap;}
+.sidebar-socials a{color:var(--neon);font-size:1.4rem;transition:.3s;}
+.sidebar-socials a:hover{color:var(--pink);}
+
+/* ── HERO ─────────────────────────────────────── */
+.hero{height:100vh;position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;}
+.hero-content{position:relative;z-index:2;text-align:center;padding:20px;max-width:800px;}
+.hero-badge{display:inline-block;padding:6px 18px;border:1px solid var(--neon);color:var(--neon);font-size:.75rem;border-radius:20px;margin-bottom:20px;letter-spacing:2px;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,240,255,.4);}50%{box-shadow:0 0 0 8px rgba(0,240,255,0);}}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(2.2rem,8vw,5.5rem);color:var(--white);line-height:1.1;margin-bottom:12px;}
+.hero h1 span{color:var(--neon);text-shadow:0 0 20px var(--neon);}
+.hero-sub{font-size:clamp(.85rem,2vw,1.1rem);color:var(--muted);margin-bottom:30px;letter-spacing:1px;}
+.hero-desc{color:var(--text);line-height:1.9;font-size:.9rem;margin-bottom:40px;max-width:560px;margin-left:auto;margin-right:auto;}
+.hero-btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+.btn{padding:13px 30px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:.9rem;cursor:pointer;transition:.3s;border:none;}
+.btn-neon{background:var(--neon);color:var(--bg);font-weight:700;}
+.btn-neon:hover{box-shadow:0 0 25px var(--neon);transform:translateY(-3px);}
+.btn-ghost{background:transparent;color:var(--neon);border:1px solid var(--neon);}
+.btn-ghost:hover{background:rgba(0,240,255,.08);transform:translateY(-3px);}
+
+/* ── SECTION BASE ─────────────────────────────── */
+.section{padding:110px 8%;}
+.sec-label{font-size:.75rem;color:var(--neon);letter-spacing:4px;margin-bottom:10px;}
+.sec-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.5rem,4vw,2.5rem);color:var(--white);margin-bottom:50px;}
+.sec-title span{color:var(--neon);}
+
+/* ── ABOUT ────────────────────────────────────── */
+.about-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:center;}
+.about-photo-wrap{position:relative;}
+.about-photo{width:100%;aspect-ratio:3/4;  object-fit:cover;object-position:top;border-radius:18px;border:2px solid var(--border);filter:brightness(.9);}
+.photo-glow{position:absolute;inset:-2px;border-radius:18px;background:linear-gradient(135deg,var(--neon),var(--neon2));z-index:-1;opacity:.4;filter:blur(12px);}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;}
+.stat-num{font-family:'Orbitron',sans-serif;font-size:1.4rem;color:var(--neon);margin-bottom:4px;}
+.stat-label{font-size:.72rem;color:var(--muted);}
+.about-text p{line-height:2;color:var(--text);margin-bottom:16px;font-size:.9rem;}
+.tag-wrap{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+.tag{padding:6px 14px;border:1px solid var(--border);border-radius:6px;font-size:.78rem;color:var(--neon);}
+
+/* ── TIMELINE ─────────────────────────────────── */
+.timeline{position:relative;padding-left:30px;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--neon),var(--neon2));}
+.tl-item{position:relative;margin-bottom:50px;}
+.tl-dot{position:absolute;left:-39px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon);}
+.tl-date{font-size:.75rem;color:var(--neon);letter-spacing:2px;margin-bottom:6px;}
+.tl-title{font-family:'Orbitron',sans-serif;font-size:1rem;color:var(--white);margin-bottom:8px;}
+.tl-desc{font-size:.85rem;color:var(--muted);line-height:1.8;}
+
+/* ── SPECIAL SECTION: ISTRI & PACAR ──────────── */
+.special-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;}
+.special-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:.3s;position:relative;}
+.special-card:hover{transform:translateY(-8px);border-color:var(--pink);box-shadow:0 20px 40px rgba(255,45,120,.12);}
+.special-card.neon-card:hover{border-color:var(--neon);box-shadow:0 20px 40px rgba(0,240,255,.12);}
+.special-img{width:100%;height:280px;object-fit:cover;object-position:top;}
+.special-body{padding:24px;}
+.special-role{font-size:.7rem;color:var(--pink);letter-spacing:3px;margin-bottom:6px;}
+.neon-card .special-role{color:var(--neon);}
+.special-name{font-family:'Orbitron',sans-serif;font-size:1.1rem;color:var(--white);margin-bottom:10px;}
+.special-desc{font-size:.82rem;color:var(--muted);line-height:1.8;}
+.heart-badge{position:absolute;top:14px;right:14px;background:var(--pink);color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.neon-card .heart-badge{background:var(--neon);color:var(--bg);}
+
+/* ── GALLERY ──────────────────────────────────── */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+.gallery-item{border-radius:16px;overflow:hidden;cursor:pointer;position:relative;}
+.gallery-item img{width:100%;height:220px;object-fit:cover;transition:.4s;}
+.gallery-item:hover img{transform:scale(1.06);}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);opacity:0;transition:.3s;display:flex;align-items:flex-end;padding:16px;}
+.gallery-item:hover .gallery-overlay{opacity:1;}
+.gallery-overlay span{color:white;font-size:.8rem;}
+
+/* ── LIGHTBOX ─────────────────────────────────── */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;justify-content:center;align-items:center;z-index:9999;padding:20px;}
+.lightbox img{max-width:90vw;max-height:90vh;border-radius:12px;border:1px solid var(--border);}
+.lb-close{position:absolute;top:20px;right:28px;color:var(--neon);font-size:2rem;cursor:pointer;}
+
+/* ── CONTACT ──────────────────────────────────── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.contact-info p{color:var(--muted);line-height:1.9;font-size:.88rem;margin-bottom:30px;}
+.contact-item{display:flex;align-items:center;gap:14px;margin-bottom:18px;color:var(--text);font-size:.88rem;}
+.contact-item i{color:var(--neon);width:20px;text-align:center;}
+.contact-form{display:flex;flex-direction:column;gap:16px;}
+.contact-form input,.contact-form textarea{padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--white);font-family:'JetBrains Mono',monospace;font-size:.88rem;transition:.3s;outline:none;}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--neon);box-shadow:0 0 12px rgba(0,240,255,.1);}
+.contact-form textarea{height:150px;resize:none;}
+.contact-form button{padding:14px;background:linear-gradient(135deg,var(--neon),var(--neon2));color:var(--bg);border:none;border-radius:10px;font-family:'Orbitron',sans-serif;font-size:.85rem;cursor:pointer;transition:.3s;font-weight:700;}
+.contact-form button:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,240,255,.25);}
+
+/* ── FOOTER ───────────────────────────────────── */
+.footer{background:var(--bg2);padding:80px 8% 30px;border-top:1px solid var(--border);}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;margin-bottom:60px;}
+.footer h4{font-family:'Orbitron',sans-serif;font-size:.85rem;color:var(--neon);margin-bottom:20px;letter-spacing:2px;}
+.footer p,.footer a{color:var(--muted);font-size:.82rem;line-height:2;}
+.footer a:hover{color:var(--neon);}
+.footer-links{display:flex;flex-direction:column;}
+.footer-socials{display:flex;gap:14px;margin-top:20px;}
+.footer-socials a{color:var(--muted);font-size:1.2rem;transition:.3s;}
+.footer-socials a:hover{color:var(--neon);}
+.newsletter-form{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+.newsletter-form input{padding:12px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--white);font-family:inherit;font-size:.82rem;outline:none;}
+.newsletter-form button{padding:12px;background:var(--neon);color:var(--bg);border:none;border-radius:8px;font-family:'Orbitron',sans-serif;font-size:.78rem;cursor:pointer;font-weight:700;}
+.footer-map iframe{width:100%;height:160px;border:none;border-radius:12px;filter:grayscale(1) invert(1) brightness(.7);}
+.footer-bottom{text-align:center;color:var(--muted);font-size:.78rem;padding-top:30px;border-top:1px solid var(--border);}
+
+/* ── BACK TO TOP ──────────────────────────────── */
+#topBtn{position:fixed;bottom:28px;right:28px;width:48px;height:48px;background:var(--neon);color:var(--bg);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;display:none;z-index:900;box-shadow:0 0 20px var(--neon);transition:.3s;}
+#topBtn:hover{transform:translateY(-4px);}
+
+/* ── FADE IN ──────────────────────────────────── */
+.fi{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease;}
+.fi.show{opacity:1;transform:translateY(0);}
+
+/* ── NEON DIVIDER ─────────────────────────────── */
+.neon-divider{height:1px;background:linear-gradient(to right,transparent,var(--neon),transparent);margin:0 8%;}
+
+/* ── RESPONSIVE ───────────────────────────────── */
+@media(max-width:900px){
+  .about-wrap,.contact-wrap{grid-template-columns:1fr;}
+  .about-photo{aspect-ratio:4/3;}
+}
+@media(max-width:600px){
+  .section{padding:80px 5%;}
+  .hero h1{font-size:2.2rem;}
+  .special-img{height:220px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HAMBURGER ══════════════════════════════════ -->
+<div class="hamburger" id="ham"><span></span><span></span><span></span></div>
+
+<!-- ══ SIDEBAR ═══════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">ILYAS.EXE</div>
+  <nav>
+    <a href="#home">// Home</a>
+    <a href="#about">// About</a>
+    <a href="#journey">// Journey</a>
+    <a href="#special">// Istri & Pacar</a>
+    <a href="#gallery">// Gallery</a>
+    <a href="#contact">// Contact</a>
+  </nav>
+  <div class="sidebar-socials">
+    <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
+    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+  </div>
+</aside>
+
+<!-- ══ HERO ══════════════════════════════════════ -->
+<section class="hero" id="home">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-content fi">
+    <div class="hero-badge">⚡ SYSTEM ONLINE — EST. 2010</div>
+    <h1>FADILLAH<br/><span>ILYAS</span></h1>
+    <p class="hero-sub">ILYAS CODER JAGO DAN GANTENG</p>
+    <p class="hero-desc">
+      Developer muda 15 tahun dari Indonesia. Content creator, Mobile Legends enthusiast,
+      dan builder of futuristic digital experiences.
+    </p>
+    <div class="hero-btns">
+      <a href="#about" class="btn btn-neon">Explore →</a>
+      <a href="#contact" class="btn btn-ghost">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ══ ABOUT ══════════════════════════════════════ -->
+<section class="section fi" id="about">
+  <p class="sec-label">// WHO AM I</p>
+  <h2 class="sec-title">About <span>Me</span></h2>
+
+  <div class="about-wrap">
+    <div class="about-photo-wrap">
+      <!-- Foto selfie Ilyas -->
+      <img class="about-photo" src="https://i.postimg.cc/FfXPJLPr/IMG-20260419-210840.jpg" alt="Fadillah Ilyas"/>
+      <div class="photo-glow"></div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">41K</div>
+          <div class="stat-label">Subscriber LN</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">20K</div>
+          <div class="stat-label">Subscriber ID</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">15</div>
+          <div class="stat-label">Tahun</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">#54</div>
+          <div class="stat-label">Top Global Fredrinn</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <p>
+        Halo! Gue <strong style="color:var(--neon)">Fadillah Ilyas</strong>, anak muda 15 tahun yang
+        passionate banget di dunia coding, content creation, dan gaming. Gue udah ngebangun
+        komunitas lebih dari 61K subscriber di dua channel YouTube — 41K dari luar negeri
+        dan 20K dari Indonesia.
+      </p>
+      <p>
+        Di Mobile Legends, gue main di rank <strong style="color:var(--neon)">Immortal</strong> dan
+        pernah nembus <strong style="color:var(--pink)">Top Global #54 Fredrinn</strong>. Selain ML,
+        gue juga aktif bikin konten Countryball, challenge video, dan eksperimen web dev.
+      </p>
+      <p>
+        Gebetan gue? <strong style="color:var(--pink)">Mio Akiyama</strong> 🎸 — waifu terbaik
+        sepanjang masa, no debate.
+      </p>
+      <div class="tag-wrap">
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">UI/UX</span>
+        <span class="tag">Content Creator</span>
+        <span class="tag">ML Player</span>
+        <span class="tag">Countryball</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ══ JOURNEY TIMELINE ═══════════════════════════ -->
+<section class="section fi" id="journey">
+  <p class="sec-label">// MY STORY</p>
+  <h2 class="sec-title">The <span>Journey</span></h2>
+
+  <div class="timeline">
+    <div class="tl-item fi">
+      <div class="tl-dot"></div>
+      <div class="tl-date">8 Oktober 2010</div>
+      <div class="tl-title">Lahir ke Dunia</div>
+      <div class="tl-desc">Awal dari semua cerita. Bocah kecil yang lahir dan nggak nyangka bakal jadi developer, content creator, sekaligus ML grinder.</div>
+    </div>
+    <div class="tl-item fi">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2024</div>
+      <div class="tl-title">Masuk SMP & Kecanduan Mobile Legends</div>
+      <div class="tl-desc">Masuk SMP jadi titik awal kecanduan ML. Dari sini gue nge-push rank tanpa henti — dari Immortal 114 sampai nembus Top Global #54 sebagai Fredrinn. Gila.</div>
+    </div>
+    <div class="tl-item fi">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Juni 2025</div>
+      <div class="tl-title">Titik Perubahan</div>
+      <div class="tl-desc">Ini momen di mana gue sadar akan posisi gue. Mulai keluar dari zona nyaman, mulai produktif, dan mulai serius mikirin masa depan.</div>
+    </div>
+    <div class="tl-item fi">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Agustus 2025</div>
+      <div class="tl-title">Channel YouTube Dibuat</div>
+      <div class="tl-desc">Awal perjalanan sesungguhnya. Mulai belajar coding, ngulik YouTube algoritma, dan upload konten pertama. Ini adalah pondasi dari semuanya.</div>
+    </div>
+    <div class="tl-item fi">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Februari 2026</div>
+      <div class="tl-title">Monetisasi Pertama 💰</div>
+      <div class="tl-desc">Pencapaian yang nggak terlupakan — channel YouTube resmi termonetisasi. Kerja keras dari Agustus akhirnya terbayar.</div>
+    </div>
+    <div class="tl-item fi">
+      <div class="tl-dot"></div>
+      <div class="tl-date">April 2026</div>
+      <div class="tl-title">41K + 20K Subscribers 🚀</div>
+      <div class="tl-desc">Channel luar negeri resmi tembus 41K subscribers, channel Indonesia 20K. Komunitas makin solid dan terus berkembang.</div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ══ ISTRI & PACAR ══════════════════════════════ -->
+<section class="section fi" id="special">
+  <p class="sec-label">// SPECIAL ONES</p>
+  <h2 class="sec-title">Istri &amp; <span>Pacar</span></h2>
+
+  <div class="special-grid">
+
+    <!-- ISTRI KESAYANGAN -->
+    <div class="special-card">
+      <img class="special-img" src="https://i.postimg.cc/XBbDSy5Y/a5716e315267a005295574d46e2e3a33-(1).jpg" alt="Tsukasa — Istri"/>
+      <div class="heart-badge">💍</div>
+      <div class="special-body">
+        <div class="special-role">✦ ISTRI KESAYANGAN</div>
+        <div class="special-name">Tsukasa</div>
+        <div class="special-desc">Waifu resmi dan istri terbaik di seluruh alam semesta. Lemah lembut, setia, dan selalu ada di sisi Ilyas. Hubungan yang udah diakui secara spiritual maupun digital. 💍</div>
+      </div>
+    </div>
+
+    <!-- PACAR KESAYANGAN -->
+    <div class="special-card neon-card">
+      <img class="special-img" src="https://i.postimg.cc/grzTD3Gq/e4899d3606f12ba11c1243c62625f74f-(1).jpg" alt="Waguri — Pacar"/>
+      <div class="heart-badge">💜</div>
+      <div class="special-body">
+        <div class="special-role">✦ PACAR KESAYANGAN</div>
+        <div class="special-name">Waguri</div>
+        <div class="special-desc">Pacar tercinta yang bikin hari-hari makin berwarna. Cantik, charming, dan selalu berhasil bikin Ilyas senyum-senyum sendiri. 💜</div>
+      </div>
+    </div>
+
+    <!-- GEBETAN -->
+    <div class="special-card" style="border-color:rgba(255,200,0,.2);">
+      <img class="special-img" src="https://i.postimg.cc/JHrvHkz3/4949ba4b7d22df75e3c78993a70a12f8.jpg" alt="Mio Akiyama — Gebetan"/>
+      <div class="heart-badge" style="background:#f5c518;">🎸</div>
+      <div class="special-body">
+        <div class="special-role" style="color:#f5c518;">✦ GEBETAN</div>
+        <div class="special-name">Mio Akiyama</div>
+        <div class="special-desc">Gebetan nomor satu yang susah dilupain. Bass player K-On! yang pendiam tapi menawan. Waifu material tertinggi — Ilyas masih nunggu kesempatan. 🎸</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ══ GALLERY ════════════════════════════════════ -->
+<section class="section fi" id="gallery">
+  <p class="sec-label">// VISUAL FEED</p>
+  <h2 class="sec-title">Gallery <span>&amp; Moments</span></h2>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://i.postimg.cc/FfXPJLPr/IMG-20260419-210840.jpg" alt="Ilyas" class="gl-img"/>
+      <div class="gallery-overlay"><span>Fadillah Ilyas</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://i.postimg.cc/XBbDSy5Y/a5716e315267a005295574d46e2e3a33-(1).jpg" alt="Tsukasa" class="gl-img"/>
+      <div class="gallery-overlay"><span>Tsukasa 💍</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://i.postimg.cc/JHrvHkz3/4949ba4b7d22df75e3c78993a70a12f8.jpg" alt="Waguri" class="gl-img"/>
+      <div class="gallery-overlay"><span>Waguri 💜</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://i.postimg.cc/grzTD3Gq/e4899d3606f12ba11c1243c62625f74f-(1).jpg" alt="Mio Akiyama" class="gl-img"/>
+      <div class="gallery-overlay"><span>Mio Akiyama 🎸</span></div>
+    </div>
+None
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ══ CONTACT ════════════════════════════════════ -->
+<section class="section fi" id="contact">
+  <p class="sec-label">// GET IN TOUCH</p>
+  <h2 class="sec-title">Contact <span>Me</span></h2>
+
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p>Mau kolaborasi, nanya soal kode, atau sekadar say hi? Drop a message — Ilyas siap bales!</p>
+      <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Indonesia 🇮🇩</div>
+      <div class="contact-item"><i class="fab fa-youtube"></i> 41K + 20K Subscribers</div>
+      <div class="contact-item"><i class="fas fa-gamepad"></i> ML Immortal | Top Global Fredrinn #54</div>
+      <div class="contact-item"><i class="fas fa-code"></i> Frontend Developer</div>
+    </div>
+    <form class="contact-form">
+      <input type="text" placeholder="Nama kamu"/>
+      <input type="email" placeholder="Email kamu"/>
+      <textarea placeholder="Pesan kamu..."></textarea>
+      <button type="submit">SEND MESSAGE ⚡</button>
+    </form>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <h4>ILYAS.EXE</h4>
+      <p>Developer muda 15 tahun.<br/>Content creator 61K+ subscribers.<br/>ML Immortal grinder.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-discord"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>QUICK LINKS</h4>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#special">Istri &amp; Pacar</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4>NEWSLETTER</h4>
+      <p>Subscribe buat dapet update konten terbaru!</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Email kamu"/>
+        <button type="submit">SUBSCRIBE</button>
+      </form>
+    </div>
+    <div>
+      <h4>LOCATION</h4>
+      <div class="footer-map">
+        <iframe src="https://maps.google.com/maps?q=Indonesia&t=&z=5&ie=UTF8&iwloc=&output=embed" title="Map"></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Fadillah Ilyas — All Rights Reserved. Built with ❤️ &amp; ⚡</p>
+  </div>
+</footer>
+
+<button id="topBtn" title="Back to top">↑</button>
+
+<!-- ══ LIGHTBOX ═══════════════════════════════════ -->
+<div class="lightbox" id="lightbox">
+  <span class="lb-close" id="lbClose">✕</span>
+  <img id="lbImg" src="" alt=""/>
+</div>
+
+<!-- ══ SCRIPTS ════════════════════════════════════ -->
+<script>
+/* ── Hamburger ── */
+const ham = document.getElementById("ham");
+const sidebar = document.getElementById("sidebar");
+ham.addEventListener("click", () => {
+  ham.classList.toggle("open");
+  sidebar.classList.toggle("open");
+});
+sidebar.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  ham.classList.remove("open");
+  sidebar.classList.remove("open");
+}));
+
+/* ── Fade-in on scroll ── */
+const fiEls = document.querySelectorAll(".fi");
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add("show"); });
+}, {threshold: 0.12});
+fiEls.forEach(el => obs.observe(el));
+
+/* ── Back to top ── */
+const topBtn = document.getElementById("topBtn");
+window.addEventListener("scroll", () => {
+  topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+});
+topBtn.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+
+/* ── Lightbox ── */
+const lightbox = document.getElementById("lightbox");
+const lbImg    = document.getElementById("lbImg");
+const lbClose  = document.getElementById("lbClose");
+document.querySelectorAll(".gl-img").forEach(img => {
+  img.addEventListener("click", () => {
+    lbImg.src = img.src;
+    lightbox.style.display = "flex";
+  });
+});
+lbClose.addEventListener("click", () => lightbox.style.display = "none");
+lightbox.addEventListener("click", e => { if(e.target === lightbox) lightbox.style.display = "none"; });
+
+/* ── Particle Canvas ── */
+const canvas = document.getElementById("heroCanvas");
+const ctx    = canvas.getContext("2d");
+let W = canvas.width  = window.innerWidth;
+let H = canvas.height = window.innerHeight;
+window.addEventListener("resize", () => {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+});
+
+const COLORS = ["#00f0ff","#bf00ff","#ff2d78","#ffffff"];
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x  = Math.random() * W;
+    this.y  = Math.random() * H;
+    this.r  = Math.random() * 1.8 + 0.3;
+    this.sx = (Math.random() - .5) * .8;
+    this.sy = (Math.random() - .5) * .8;
+    this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    this.alpha = Math.random() * .6 + .2;
+  }
+  update() {
+    this.x += this.sx; this.y += this.sy;
+    if(this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = this.color;
+    ctx.shadowColor = this.color;
+    ctx.shadowBlur = 6;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+/* Connection lines */
+function drawLines(pts) {
+  const MAX_DIST = 120;
+  for(let i = 0; i < pts.length; i++) {
+    for(let j = i+1; j < pts.length; j++) {
+      const dx = pts[i].x - pts[j].x;
+      const dy = pts[i].y - pts[j].y;
+      const d  = Math.sqrt(dx*dx + dy*dy);
+      if(d < MAX_DIST) {
+        ctx.save();
+        ctx.globalAlpha = (1 - d/MAX_DIST) * 0.18;
+        ctx.strokeStyle = "#00f0ff";
+        ctx.lineWidth   = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[j].x, pts[j].y);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+}
+
+const particles = Array.from({length: 140}, () => new Particle());
+(function loop() {
+  ctx.clearRect(0, 0, W, H);
+  drawLines(particles);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(loop);
+})();
+
+/* ── Smooth scroll for anchor links ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener("click", e => {
+    const target = document.querySelector(a.getAttribute("href"));
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:"smooth"}); }
+  });
+});
+</script>
+</body>
+</html>
